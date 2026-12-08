@@ -1856,8 +1856,8 @@ github.com/realiotech/evm v0.6.4-0.20261126112117-bfe5577763f8 h1:pHcVflalX9OAtw
 github.com/realiotech/evm v0.6.4-0.20261126112117-bfe5577763f8/go.mod h1:F0EQ5QBNriT63CfudZTtIMrXy0N4ixmHo7jc60sa6Tw=
 github.com/realiotech/multi-staking v1.2.0 h1:KFxivYApcMFdsmLmuEu+EhwGommdAd/4jU+Q/tnIl4g=
 github.com/realiotech/multi-staking v1.2.0/go.mod h1:1Xqnya1oRaig2dHy/PmJjWRczqI/fIGsEt/pPF5XviQ=
-github.com/realiotech/realio-network v1.9.0-rc1 h1:M2PXQD2LgXdWj1u08FBD0f0c7v9vEudQNJyZmNS/phg=
-github.com/realiotech/realio-network v1.9.0-rc1/go.mod h1:RDSSW/1B/dm5eRSCZOYdX2lT50a4tfiu7NEm8gOqR0Q=
+github.com/realiotech/realio-network v1.9.0-rc1.0.20261207053338-98dccba99ecf h1:ehOL4c1GiSOuId2N7pKEKVx7leZfGx07dtwBHKGj584=
+github.com/realiotech/realio-network v1.9.0-rc1.0.20261207053338-98dccba99ecf/go.mod h1:RDSSW/1B/dm5eRSCZOYdX2lT50a4tfiu7NEm8gOqR0Q=
 github.com/regen-network/protobuf v1.3.3-alpha.regen.1 h1:OHEc+q5iIAXpqiqFKeLpu5NwTIkVXUs48vFMwzqpqY4=
 github.com/regen-network/protobuf v1.3.3-alpha.regen.1/go.mod h1:2DjTFR1HhMQhiWC5sZ4OhQ3+NtdbZ6oBDKQwq5Ou+FI=
 github.com/remyoudompheng/bigfft v0.0.0-20200410134404-eec4a21b6bb0/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
