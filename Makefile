@@ -60,7 +60,8 @@ stop-docker-test:
 
 start-docker-test: stop-docker-test
 	@echo "Starting Docker container..."
-	@docker run --name callisto-test-db -e POSTGRES_USER=callisto -e POSTGRES_PASSWORD=password -e POSTGRES_DB=callisto -d -p 6433:5432 -v ./database/schema:/docker-entrypoint-initdb.d postgres
+	@docker run --name callisto-test-db -e POSTGRES_USER=callisto -e POSTGRES_PASSWORD=password -e POSTGRES_DB=callisto -d -p 6433:5432 $(foreach f,$(wildcard database/schema/*.sql),-v $(CURDIR)/$(f):/docker-entrypoint-initdb.d/$(notdir $(f))) postgres
+	@for i in $$(seq 1 60); do docker exec callisto-test-db pg_isready -h 127.0.0.1 -U callisto -d callisto >/dev/null 2>&1 && exit 0; sleep 1; done; docker logs callisto-test-db 2>&1 | tail -20; exit 1
 .PHONY: start-docker-test
 
 test-unit: start-docker-test

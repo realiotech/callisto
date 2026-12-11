@@ -10,7 +10,7 @@ import (
 )
 
 func (suite *DbTestSuite) TestSaveAccount() {
-	address, err := sdk.AccAddressFromBech32("cosmos140xsjjg6pwkjp0xjz8zru7ytha60l5aee9nlf7")
+	address, err := sdk.AccAddressFromBech32("realio140xsjjg6pwkjp0xjz8zru7ytha60l5aessh44y")
 	suite.Require().NoError(err)
 
 	account := authttypes.NewBaseAccountWithAddress(address)
@@ -35,18 +35,18 @@ func (suite *DbTestSuite) TestSaveAccount() {
 	suite.Require().NoError(err)
 	suite.Require().Len(accountRows, 1, "account table should contain only one row")
 
-	expectedAccountRow := dbtypes.NewAccountRow("cosmos140xsjjg6pwkjp0xjz8zru7ytha60l5aee9nlf7")
+	expectedAccountRow := dbtypes.NewAccountRow("realio140xsjjg6pwkjp0xjz8zru7ytha60l5aessh44y")
 	suite.Require().True(expectedAccountRow.Equal(accountRows[0]))
 }
 
 func (suite *DbTestSuite) TestBigDipperDb_GetAccounts() {
 	// Insert the data
 	queries := []string{
-		`INSERT INTO account (address) VALUES ('cosmos1ltzt0z992ke6qgmtjxtygwzn36km4cy6cqdknt')`,
-		`INSERT INTO account (address) VALUES ('cosmos1re6zjpyczs0w7flrl6uacl0r4teqtyg62crjsn')`,
-		`INSERT INTO account (address) VALUES ('cosmos1eg47ue0l85lzkfgc4leske6hcah8cz3qajpjy2')`,
-		`INSERT INTO account (address) VALUES ('cosmos1495ghynrns8sxfnw8mj887pgh0c9z6c4lqkzme')`,
-		`INSERT INTO account (address) VALUES ('cosmos18fzr6adp3gjw43xu62vfhg248lepfwpf0pj2dm')`,
+		`INSERT INTO account (address) VALUES ('realio1ltzt0z992ke6qgmtjxtygwzn36km4cy634fu03')`,
+		`INSERT INTO account (address) VALUES ('realio1re6zjpyczs0w7flrl6uacl0r4teqtyg6rd8cvf')`,
+		`INSERT INTO account (address) VALUES ('realio1eg47ue0l85lzkfgc4leske6hcah8cz3q589ccs')`,
+		`INSERT INTO account (address) VALUES ('realio1495ghynrns8sxfnw8mj887pgh0c9z6c4k4jg8r')`,
+		`INSERT INTO account (address) VALUES ('realio18fzr6adp3gjw43xu62vfhg248lepfwpfx5kq3p')`,
 	}
 
 	for _, query := range queries {
@@ -60,11 +60,11 @@ func (suite *DbTestSuite) TestBigDipperDb_GetAccounts() {
 
 	// Verify the get
 	expectedAccs := []string{
-		"cosmos1ltzt0z992ke6qgmtjxtygwzn36km4cy6cqdknt",
-		"cosmos1re6zjpyczs0w7flrl6uacl0r4teqtyg62crjsn",
-		"cosmos1eg47ue0l85lzkfgc4leske6hcah8cz3qajpjy2",
-		"cosmos1495ghynrns8sxfnw8mj887pgh0c9z6c4lqkzme",
-		"cosmos18fzr6adp3gjw43xu62vfhg248lepfwpf0pj2dm",
+		"realio1ltzt0z992ke6qgmtjxtygwzn36km4cy634fu03",
+		"realio1re6zjpyczs0w7flrl6uacl0r4teqtyg6rd8cvf",
+		"realio1eg47ue0l85lzkfgc4leske6hcah8cz3q589ccs",
+		"realio1495ghynrns8sxfnw8mj887pgh0c9z6c4k4jg8r",
+		"realio18fzr6adp3gjw43xu62vfhg248lepfwpfx5kq3p",
 	}
 
 	for index, acc := range expectedAccs {
