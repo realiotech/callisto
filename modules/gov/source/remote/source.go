@@ -79,10 +79,10 @@ func (s Source) Params(height int64) (*govtypesv1.Params, error) {
 }
 
 // Votes implements govsource.Source
-func (s Source) Votes(height int64, proposalId uint64, pagination *query.PageRequest) (*govtypesv1.QueryVotesResponse, error) {
+func (s Source) Votes(height int64, proposalID uint64, pagination *query.PageRequest) (*govtypesv1.QueryVotesResponse, error) {
 	res, err := s.queryClient.Votes(
 		remote.GetHeightRequestContext(s.Ctx, height),
-		&govtypesv1.QueryVotesRequest{ProposalId: proposalId, Pagination: pagination},
+		&govtypesv1.QueryVotesRequest{ProposalId: proposalID, Pagination: pagination},
 	)
 	if err != nil {
 		return nil, err

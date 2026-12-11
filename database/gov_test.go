@@ -84,7 +84,7 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveGovParams() {
 // -------------------------------------------------------------------------------------------------------------------
 
 func (suite *DbTestSuite) getProposalRow(id int) types.Proposal {
-	proposer := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	proposer := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 
 	msgAny, err := codectypes.NewAnyWithValue(&govtypesv1.MsgUpdateParams{
 		Authority: authtypes.NewModuleAddress(gov.ModuleName).String(),
@@ -124,7 +124,7 @@ func (suite *DbTestSuite) getProposalRow(id int) types.Proposal {
 }
 
 func (suite *DbTestSuite) TestBigDipperDb_SaveProposals() {
-	proposer1 := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	proposer1 := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 	msgAny, err := codectypes.NewAnyWithValue(&govtypesv1.MsgUpdateParams{
 		Authority: authtypes.NewModuleAddress(gov.ModuleName).String(),
 		Params: govtypesv1.Params{
@@ -142,7 +142,7 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveProposals() {
 	})
 	suite.Require().NoError(err)
 
-	proposer2 := suite.getAccount("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a")
+	proposer2 := suite.getAccount("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8")
 
 	input := []types.Proposal{
 		types.NewProposal(
@@ -186,7 +186,7 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveProposals() {
 			"Proposal Title 1",
 			"Proposal Description 1",
 			"Proposal Metadata 1",
-			"[{\"@type\": \"/cosmos.gov.v1.MsgUpdateParams\", \"params\": {\"quorum\": \"0.5\", \"threshold\": \"0.3\", \"min_deposit\": [{\"denom\": \"uatom\", \"amount\": \"1000\"}], \"voting_period\": \"0.000300s\", \"burn_vote_veto\": false, \"veto_threshold\": \"0.15\", \"burn_vote_quorum\": false, \"min_deposit_ratio\": \"\", \"max_deposit_period\": \"300s\", \"expedited_threshold\": \"\", \"proposal_cancel_dest\": \"\", \"expedited_min_deposit\": [], \"proposal_cancel_ratio\": \"\", \"expedited_voting_period\": null, \"min_initial_deposit_ratio\": \"0\", \"burn_proposal_deposit_prevote\": false}, \"authority\": \"cosmos10d07y265gmmuvt4z0w9aw880jnsr700j6zn9kn\"}]",
+			"[{\"@type\": \"/cosmos.gov.v1.MsgUpdateParams\", \"params\": {\"quorum\": \"0.5\", \"threshold\": \"0.3\", \"min_deposit\": [{\"denom\": \"uatom\", \"amount\": \"1000\"}], \"voting_period\": \"0.000300s\", \"burn_vote_veto\": false, \"veto_threshold\": \"0.15\", \"burn_vote_quorum\": false, \"min_deposit_ratio\": \"\", \"max_deposit_period\": \"300s\", \"expedited_threshold\": \"\", \"proposal_cancel_dest\": \"\", \"expedited_min_deposit\": [], \"proposal_cancel_ratio\": \"\", \"expedited_voting_period\": null, \"min_initial_deposit_ratio\": \"0\", \"burn_proposal_deposit_prevote\": false}, \"authority\": \"realio10d07y265gmmuvt4z0w9aw880jnsr700jnhh02f\"}]",
 			time.Date(2020, 1, 1, 00, 00, 00, 000, time.UTC),
 			time.Date(2020, 1, 1, 01, 00, 00, 000, time.UTC),
 			testutils.NewTimePointer(time.Date(2020, 1, 1, 02, 00, 00, 000, time.UTC)),
@@ -214,7 +214,7 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveProposals() {
 }
 
 func (suite *DbTestSuite) TestBigDipperDb_GetProposal() {
-	proposer := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	proposer := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 	msgAny, err := codectypes.NewAnyWithValue(&govtypesv1.MsgUpdateParams{
 		Authority: authtypes.NewModuleAddress(gov.ModuleName).String(),
 		Params: govtypesv1.Params{
@@ -256,8 +256,8 @@ func (suite *DbTestSuite) TestBigDipperDb_GetProposal() {
 }
 
 func (suite *DbTestSuite) TestBigDipperDb_GetOpenProposalsIds() {
-	proposer1 := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
-	proposer2 := suite.getAccount("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a")
+	proposer1 := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
+	proposer2 := suite.getAccount("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8")
 
 	invalidProposal := types.NewProposal(
 		6,
@@ -361,7 +361,7 @@ func (suite *DbTestSuite) TestBigDipperDb_UpdateProposal() {
 		"Proposal 1",
 		"Description of proposal 1",
 		"Metadata of proposal 1",
-		"[{\"@type\": \"/cosmos.gov.v1.MsgUpdateParams\", \"params\": {\"quorum\": \"0.5\", \"threshold\": \"0.3\", \"min_deposit\": [{\"denom\": \"uatom\", \"amount\": \"1000\"}], \"voting_period\": \"0.000300s\", \"burn_vote_veto\": false, \"veto_threshold\": \"0.15\", \"burn_vote_quorum\": false, \"min_deposit_ratio\": \"\", \"max_deposit_period\": \"300s\", \"expedited_threshold\": \"\", \"proposal_cancel_dest\": \"\", \"expedited_min_deposit\": [], \"proposal_cancel_ratio\": \"\", \"expedited_voting_period\": null, \"min_initial_deposit_ratio\": \"0\", \"burn_proposal_deposit_prevote\": false}, \"authority\": \"cosmos10d07y265gmmuvt4z0w9aw880jnsr700j6zn9kn\"}]",
+		"[{\"@type\": \"/cosmos.gov.v1.MsgUpdateParams\", \"params\": {\"quorum\": \"0.5\", \"threshold\": \"0.3\", \"min_deposit\": [{\"denom\": \"uatom\", \"amount\": \"1000\"}], \"voting_period\": \"0.000300s\", \"burn_vote_veto\": false, \"veto_threshold\": \"0.15\", \"burn_vote_quorum\": false, \"min_deposit_ratio\": \"\", \"max_deposit_period\": \"300s\", \"expedited_threshold\": \"\", \"proposal_cancel_dest\": \"\", \"expedited_min_deposit\": [], \"proposal_cancel_ratio\": \"\", \"expedited_voting_period\": null, \"min_initial_deposit_ratio\": \"0\", \"burn_proposal_deposit_prevote\": false}, \"authority\": \"realio10d07y265gmmuvt4z0w9aw880jnsr700jnhh02f\"}]",
 		proposal.SubmitTime,
 		proposal.DepositEndTime,
 		timestamp1,
@@ -386,15 +386,15 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveDeposits() {
 
 	proposal := suite.getProposalRow(1)
 
-	depositor := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	depositor := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 	amount := sdk.NewCoins(sdk.NewCoin("desmos", math.NewInt(10000)))
 	txHash := "D40FE0C386FA85677FFB9B3C4CECD54CF2CD7ABECE4EF15FAEF328FCCBF4C3A8"
 
-	depositor2 := suite.getAccount("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a")
+	depositor2 := suite.getAccount("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8")
 	amount2 := sdk.NewCoins(sdk.NewCoin("desmos", math.NewInt(30000)))
 	txHash2 := "40A9812A137256E88593E19428E006C01D87DB35F60F8D14739B4A46AC3C67A5"
 
-	depositor3 := suite.getAccount("cosmos1gyds87lg3m52hex9yqta2mtwzw89pfukx3jl7g")
+	depositor3 := suite.getAccount("realio1gyds87lg3m52hex9yqta2mtwzw89pfuk0yk4zj")
 	amount3 := sdk.NewCoins(sdk.NewCoin("desmos", math.NewInt(50000)))
 	txHash3 := "086CFE10741EF3800DB7F72B1666DE298DD40913BBB84C5530C87AF5EDE8027A"
 
@@ -458,7 +458,7 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveVote() {
 	_ = suite.getBlock(2)
 
 	proposal := suite.getProposalRow(1)
-	voter := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	voter := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 
 	timestamp := time.Date(2020, 1, 1, 15, 00, 00, 000, time.UTC)
 
@@ -696,14 +696,14 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveProposalValidatorsStatusesSnapshot
 	_ = suite.getProposalRow(1)
 
 	validator1 := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 	validator2 := suite.getValidator(
-		"cosmosvalcons1rtst6se0nfgjy362v33jt5d05crgdyhfvvvvay",
-		"cosmosvaloper1jlr62guqwrwkdt4m3y00zh2rrsamhjf9num5xr",
-		"cosmosvalconspub1zcjduepq5e8w7t7k9pwfewgrwy8vn6cghk0x49chx64vt0054yl4wwsmjgrqfackxm",
+		"realiovalcons1rtst6se0nfgjy362v33jt5d05crgdyhf5elfut",
+		"realiovaloper1jlr62guqwrwkdt4m3y00zh2rrsamhjf9tfg38v",
+		"realiovalconspub1zcjduepq5e8w7t7k9pwfewgrwy8vn6cghk0x49chx64vt0054yl4wwsmjgrqwcmc3c",
 	)
 
 	// ----------------------------------------------------------------------------------------------------------------

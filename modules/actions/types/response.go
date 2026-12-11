@@ -51,7 +51,7 @@ type ProposalVotesResponse struct {
 }
 
 type Vote struct {
-	ProposalId uint64                           `json:"proposal_id,omitempty"`
+	ProposalID uint64                           `json:"proposal_id,omitempty"`
 	Voter      string                           `json:"voter,omitempty"`
 	Options    []*govtypesv1.WeightedVoteOption `json:"options,omitempty"`
 	Metadata   string                           `json:"metadata,omitempty"`

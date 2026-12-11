@@ -5,8 +5,8 @@ import (
 
 	"cosmossdk.io/math"
 	sdk "github.com/cosmos/cosmos-sdk/types"
-	minttypes "github.com/realiotech/realio-network/x/mint/types"
 	"github.com/forbole/juno/v6/node/local"
+	minttypes "github.com/realiotech/realio-network/x/mint/types"
 
 	mintsource "github.com/forbole/callisto/v4/modules/mint/source"
 )
