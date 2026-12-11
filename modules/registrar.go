@@ -27,7 +27,9 @@ import (
 
 	juno "github.com/forbole/juno/v6/types"
 
+	"github.com/forbole/callisto/v4/modules/bridge"
 	dailyrefetch "github.com/forbole/callisto/v4/modules/daily_refetch"
+	"github.com/forbole/callisto/v4/modules/evm"
 	"github.com/forbole/callisto/v4/modules/gov"
 	messagetype "github.com/forbole/callisto/v4/modules/message_type"
 	"github.com/forbole/callisto/v4/modules/mint"
@@ -36,8 +38,6 @@ import (
 	"github.com/forbole/callisto/v4/modules/pricefeed"
 	"github.com/forbole/callisto/v4/modules/staking"
 	"github.com/forbole/callisto/v4/modules/upgrade"
-	"github.com/forbole/callisto/v4/modules/bridge"
-	"github.com/forbole/callisto/v4/modules/evm"
 )
 
 // UniqueAddressesParser returns a wrapper around the given parser that removes all duplicated addresses

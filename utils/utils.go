@@ -8,8 +8,8 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	cryptotypes "github.com/cosmos/cosmos-sdk/crypto/types"
-	"github.com/cosmos/cosmos-sdk/types/bech32"
 	sdk "github.com/cosmos/cosmos-sdk/types"
+	"github.com/cosmos/cosmos-sdk/types/bech32"
 )
 
 // RemoveDuplicateValues removes the duplicated values from the given slice. It always returns a

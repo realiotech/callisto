@@ -38,11 +38,11 @@ func (m *Module) InitAllTokens() error {
 		return err
 	}
 
-	return m.updateAllTokens(block.Height, tokens)
+	return m.updateAllTokens(tokens)
 }
 
 // updateTokenHolder updates num holder of all the tokens
-func (m *Module) updateAllTokens(height int64, tokens []assettypes.Token) error {
+func (m *Module) updateAllTokens(tokens []assettypes.Token) error {
 	log.Trace().Str("module", "asset").Str("operation", "token").
 		Msg("updating token unit")
 

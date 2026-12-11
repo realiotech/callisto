@@ -33,7 +33,7 @@ func convertVotes(votes govtypesv1.Votes) []types.Vote {
 	converted := make([]types.Vote, len(votes))
 	for index, vote := range votes {
 		converted[index] = types.Vote{
-			ProposalId: vote.ProposalId,
+			ProposalID: vote.ProposalId,
 			Voter:      vote.Voter,
 			Options:    vote.Options,
 			Metadata:   vote.Metadata,
