@@ -175,21 +175,16 @@ func (m *Module) getValidators(height int64) ([]stakingtypes.Validator, []types.
 }
 
 // updateValidators updates the list of validators that are present at the given height
-func (m *Module) updateValidators(height int64) ([]stakingtypes.Validator, error) {
+func (m *Module) updateValidators(height int64) error {
 	log.Debug().Str("module", "staking").Int64("height", height).
 		Msg("updating validators")
 
-	vals, validators, err := m.getValidators(height)
+	_, validators, err := m.getValidators(height)
 	if err != nil {
-		return nil, fmt.Errorf("error while getting validator: %s", err)
+		return fmt.Errorf("error while getting validator: %s", err)
 	}
 
-	err = m.db.SaveValidatorsData(validators)
-	if err != nil {
-		return nil, err
-	}
-
-	return vals, err
+	return m.db.SaveValidatorsData(validators)
 }
 
 // --------------------------------------------------------------------------------------------------------------------
@@ -345,6 +340,6 @@ func (m *Module) UpdateValidatorsData() error {
 		return fmt.Errorf("error while getting latest block height from db: %s", err)
 	}
 
-	_, err = m.updateValidators(block.Height)
+	err = m.updateValidators(block.Height)
 	return err
 }

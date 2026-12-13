@@ -32,7 +32,7 @@ func (m *Module) HandleBlock(
 	}
 
 	// Update the validators
-	_, err = m.updateValidators(block.Block.Height)
+	err = m.updateValidators(block.Block.Height)
 	if err != nil {
 		return fmt.Errorf("error while updating validators: %s", err)
 	}

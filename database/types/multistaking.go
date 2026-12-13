@@ -49,14 +49,6 @@ func (coin *MSCoin) Scan(src interface{}) error {
 	return nil
 }
 
-func (coin *MSCoin) getDenom() string {
-	return coin.Denom
-}
-
-func (coin *MSCoin) getAmount() string {
-	return coin.Amount
-}
-
 type MSCoins []*MSCoin
 
 // Scan implements sql.Scanner
@@ -129,13 +121,13 @@ type MSEvent struct {
 	Amount  string
 }
 
-func NewMSEvent(ValAddr string, DelAddr string, Amount string, Name string) (MSEvent, error) {
-	if ValAddr != "" && DelAddr != "" && Amount != "" && Name != "" {
+func NewMSEvent(valAddr string, delAddr string, amount string, name string) (MSEvent, error) {
+	if valAddr != "" && delAddr != "" && amount != "" && name != "" {
 		return MSEvent{
-			Name:    Name,
-			ValAddr: ValAddr,
-			DelAddr: DelAddr,
-			Amount:  Amount,
+			Name:    name,
+			ValAddr: valAddr,
+			DelAddr: delAddr,
+			Amount:  amount,
 		}, nil
 	}
 

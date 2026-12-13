@@ -3,8 +3,8 @@ package bridge
 import (
 	"fmt"
 
-	"github.com/rs/zerolog/log"
 	juno "github.com/forbole/juno/v6/types"
+	"github.com/rs/zerolog/log"
 
 	"github.com/forbole/callisto/v4/utils"
 

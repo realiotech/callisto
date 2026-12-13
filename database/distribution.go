@@ -52,5 +52,3 @@ WHERE distribution_params.height <= excluded.height`
 
 	return nil
 }
-
-

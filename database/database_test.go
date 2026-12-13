@@ -4,8 +4,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"regexp"
-	"strings"
 	"testing"
 	"time"
 
@@ -74,15 +72,14 @@ func (suite *DbTestSuite) SetupTest() {
 	suite.Require().NoError(err)
 
 	for _, fileInfo := range dir {
+		if filepath.Ext(fileInfo.Name()) != ".sql" {
+			continue
+		}
 		file, err := os.ReadFile(filepath.Join(dirPath, fileInfo.Name()))
 		suite.Require().NoError(err)
 
-		commentsRegExp := regexp.MustCompile(`/\*.*\*/`)
-		requests := strings.Split(string(file), ";")
-		for _, request := range requests {
-			_, err := bigDipperDb.SQL.Exec(commentsRegExp.ReplaceAllString(request, ""))
-			suite.Require().NoError(err)
-		}
+		_, err = bigDipperDb.SQL.Exec(string(file))
+		suite.Require().NoError(err, fileInfo.Name())
 	}
 
 	suite.database = bigDipperDb
@@ -91,9 +88,9 @@ func (suite *DbTestSuite) SetupTest() {
 // getBlock builds, stores and returns a block for the provided height
 func (suite *DbTestSuite) getBlock(height int64) *juno.Block {
 	validator := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 
 	addr, err := sdk.ConsAddressFromBech32(validator.GetConsAddr())
@@ -138,7 +135,7 @@ func (suite *DbTestSuite) getBlock(height int64) *juno.Block {
 // getValidator stores inside the database a validator having the given
 // consensus address, validator address and validator public key
 func (suite *DbTestSuite) getValidator(consAddr, valAddr, pubkey string) types.Validator {
-	selfDelegation := suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	selfDelegation := suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 
 	maxRate := math.LegacyNewDec(10)
 	maxChangeRate := math.LegacyNewDec(20)

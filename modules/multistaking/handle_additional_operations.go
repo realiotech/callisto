@@ -84,8 +84,8 @@ func (m *Module) UpdateValidatorInfo(height int64) error {
 	}
 
 	msValInfos := []types.MSValidatorInfo{}
-	for _, val := range validatorInfo {
-		valInfo, err := m.convertValidatorInfo(&val)
+	for i := range validatorInfo {
+		valInfo, err := m.convertValidatorInfo(&validatorInfo[i])
 		if err != nil {
 			return err
 		}

@@ -12,7 +12,6 @@ import (
 	"github.com/forbole/callisto/v4/types"
 	"github.com/forbole/callisto/v4/utils"
 	multistakingtypes "github.com/realio-tech/multi-staking-module/x/multi-staking/types"
-
 )
 
 var msgFilter = map[string]bool{
@@ -42,7 +41,7 @@ func (m *Module) HandleMsg(_ int, msg juno.Message, tx *juno.Transaction) error 
 	case "/cosmos.staking.v1beta1.MsgCreateValidator":
 		cosmosMsg := utils.UnpackMessage(m.cdc, msg.GetBytes(), &stakingtypes.MsgCreateValidator{})
 		return m.handleMsgCreateValidator(int64(tx.Height), cosmosMsg)
-	
+
 	case "/multistaking.v1.MsgCreateEVMValidator":
 		cosmosMsg := utils.UnpackMessage(m.cdc, msg.GetBytes(), &multistakingtypes.MsgCreateEVMValidator{})
 		return m.handleMsgCreateEVMValidator(int64(tx.Height), cosmosMsg)
