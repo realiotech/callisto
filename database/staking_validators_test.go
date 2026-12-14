@@ -27,12 +27,12 @@ func (suite *DbTestSuite) TestSaveValidator() {
 	expectedMaxRate := math.LegacyNewDec(int64(1))
 	expectedMaxChangeRate := math.LegacyNewDec(int64(2))
 
-	suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
+	suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
 	validator := dbtypes.NewValidatorData(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
-		"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
+		"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 		"1",
 		"2",
 		1,
@@ -50,17 +50,17 @@ func (suite *DbTestSuite) TestSaveValidator() {
 	err = suite.database.Sqlx.Select(&valRows, `SELECT * FROM validator`)
 	suite.Require().Len(valRows, 1)
 	suite.Require().True(valRows[0].Equal(dbtypes.NewValidatorRow(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)))
 
 	var valInfoRows []dbtypes.ValidatorInfoRow
 	err = suite.database.Sqlx.Select(&valInfoRows, `SELECT * FROM validator_info`)
 	suite.Require().Len(valInfoRows, 1)
 	suite.Require().True(valInfoRows[0].Equal(dbtypes.NewValidatorInfoRow(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 		expectedMaxRate.String(),
 		expectedMaxChangeRate.String(),
 		1,
@@ -68,25 +68,25 @@ func (suite *DbTestSuite) TestSaveValidator() {
 }
 
 func (suite *DbTestSuite) TestSaveValidators() {
-	suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
-	suite.getAccount("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a")
+	suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
+	suite.getAccount("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8")
 
 	// Insert the data
 	validators := []types.Validator{
 		dbtypes.NewValidatorData(
-			"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-			"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-			"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
-			"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+			"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+			"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+			"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
+			"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 			"1",
 			"2",
 			10,
 		),
 		dbtypes.NewValidatorData(
-			"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-			"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-			"cosmosvalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msrr63nk",
-			"cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a",
+			"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+			"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+			"realiovalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msyxely4",
+			"realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8",
 			"1",
 			"2",
 			10,
@@ -98,17 +98,17 @@ func (suite *DbTestSuite) TestSaveValidators() {
 	// Verify the data
 	expected := []dbtypes.ValidatorInfoRow{
 		dbtypes.NewValidatorInfoRow(
-			"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-			"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-			"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+			"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+			"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+			"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 			math.LegacyNewDec(int64(1)).String(),
 			math.LegacyNewDec(int64(2)).String(),
 			10,
 		),
 		dbtypes.NewValidatorInfoRow(
-			"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-			"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-			"cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a",
+			"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+			"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+			"realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8",
 			math.LegacyNewDec(int64(1)).String(),
 			math.LegacyNewDec(int64(2)).String(),
 			10,
@@ -139,19 +139,19 @@ func (suite *DbTestSuite) TestSaveValidators() {
 	// Update the data
 	validators = []types.Validator{
 		dbtypes.NewValidatorData(
-			"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-			"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-			"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
-			"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+			"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+			"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+			"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
+			"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 			"100",
 			"200",
 			9,
 		),
 		dbtypes.NewValidatorData(
-			"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-			"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-			"cosmosvalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msrr63nk",
-			"cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a",
+			"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+			"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+			"realiovalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msyxely4",
+			"realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8",
 			"10",
 			"5",
 			11,
@@ -163,17 +163,17 @@ func (suite *DbTestSuite) TestSaveValidators() {
 	// Verify the data
 	expected = []dbtypes.ValidatorInfoRow{
 		dbtypes.NewValidatorInfoRow(
-			"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-			"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-			"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+			"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+			"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+			"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 			math.LegacyNewDec(int64(1)).String(),
 			math.LegacyNewDec(int64(2)).String(),
 			10,
 		),
 		dbtypes.NewValidatorInfoRow(
-			"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-			"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-			"cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a",
+			"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+			"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+			"realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8",
 			math.LegacyNewDec(int64(10)).String(),
 			math.LegacyNewDec(int64(5)).String(),
 			11,
@@ -205,53 +205,53 @@ func (suite *DbTestSuite) TestGetValidator() {
 	var ii int64 = 2
 	maxRate := math.LegacyNewDec(i)
 	maxChangeRate := math.LegacyNewDec(ii)
-	suite.getAccount("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a")
+	suite.getAccount("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8")
 	// Insert test data
 	_, err := suite.database.SQL.Exec(`
 INSERT INTO validator (consensus_address, consensus_pubkey) 
-VALUES ('cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl', 
-        'cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8')`)
+VALUES ('realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs', 
+        'realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py')`)
 	suite.Require().NoError(err)
 
 	_, err = suite.database.SQL.Exec(`
 INSERT INTO validator_info (consensus_address, operator_address,self_delegate_address,max_change_rate,max_rate,height) 
-VALUES ('cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl',
-        'cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl',
-        'cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a',
+VALUES ('realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs',
+        'realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs',
+        'realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8',
         '2','1', '1')`)
 	suite.Require().NoError(err)
 
 	// Get the data
-	validator, err := suite.database.GetValidator("cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl")
+	validator, err := suite.database.GetValidator("realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs")
 	suite.Require().NoError(err)
 	suite.Require().Equal(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
 		validator.GetConsAddr(),
 	)
 	suite.Require().Equal(
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
 		validator.GetOperator(),
 	)
 	suite.Require().Equal(
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 		validator.GetConsPubKey(),
 	)
 
-	suite.Require().Equal("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a", validator.GetSelfDelegateAddress())
+	suite.Require().Equal("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8", validator.GetSelfDelegateAddress())
 	suite.Require().True(validator.GetMaxChangeRate().Equal(maxChangeRate))
 	suite.Require().True(validator.GetMaxRate().Equal(maxRate))
 
 }
 
 func (suite *DbTestSuite) TestGetValidators() {
-	suite.getAccount("cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs")
-	suite.getAccount("cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a")
+	suite.getAccount("realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362")
+	suite.getAccount("realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8")
 	// Insert the test data
 	queries := []string{
-		`INSERT INTO validator (consensus_address, consensus_pubkey) VALUES ('cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl', 'cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8')`,
-		`INSERT INTO validator (consensus_address, consensus_pubkey) VALUES ('cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y', 'cosmosvalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msrr63nk')`,
-		`INSERT INTO validator_info (consensus_address, operator_address,self_delegate_address,max_rate,max_change_rate,height) VALUES ('cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl', 'cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl','cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs','1','2',1)`,
-		`INSERT INTO validator_info (consensus_address, operator_address,self_delegate_address,max_rate,max_change_rate,height) VALUES ('cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y', 'cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn','cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a','1','2',1)`,
+		`INSERT INTO validator (consensus_address, consensus_pubkey) VALUES ('realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs', 'realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py')`,
+		`INSERT INTO validator (consensus_address, consensus_pubkey) VALUES ('realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt', 'realiovalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msyxely4')`,
+		`INSERT INTO validator_info (consensus_address, operator_address,self_delegate_address,max_rate,max_change_rate,height) VALUES ('realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs', 'realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs','realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362','1','2',1)`,
+		`INSERT INTO validator_info (consensus_address, operator_address,self_delegate_address,max_rate,max_change_rate,height) VALUES ('realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt', 'realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu','realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8','1','2',1)`,
 	}
 
 	for _, query := range queries {
@@ -266,19 +266,19 @@ func (suite *DbTestSuite) TestGetValidators() {
 	// Verify
 	expected := []dbtypes.ValidatorData{
 		dbtypes.NewValidatorData(
-			"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-			"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-			"cosmosvalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msrr63nk",
-			"cosmos184ma3twcfjqef6k95ne8w2hk80x2kah7vcwy4a",
+			"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+			"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+			"realiovalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msyxely4",
+			"realio184ma3twcfjqef6k95ne8w2hk80x2kah79d2wf8",
 			"1",
 			"2",
 			1,
 		),
 		dbtypes.NewValidatorData(
-			"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-			"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-			"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
-			"cosmos1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv43599amxs",
+			"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+			"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+			"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
+			"realio1z4hfrxvlgl4s8u4n5ngjcw8kdqrcv435vse362",
 			"1",
 			"2",
 			1,
@@ -295,9 +295,9 @@ func (suite *DbTestSuite) TestGetValidators() {
 
 func (suite *DbTestSuite) TestSaveValidatorDescription() {
 	validator := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 
 	// Save the data
@@ -436,9 +436,9 @@ func (suite *DbTestSuite) TestSaveValidatorDescription() {
 
 func (suite *DbTestSuite) TestSaveValidatorCommission() {
 	validator := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 
 	// Save the data
@@ -559,14 +559,14 @@ func (suite *DbTestSuite) TestSaveValidatorsVotingPowers() {
 	_ = suite.getBlock(11)
 
 	validator1 := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 	validator2 := suite.getValidator(
-		"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-		"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-		"cosmosvalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msrr63nk",
+		"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+		"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+		"realiovalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msyxely4",
 	)
 
 	// Save data
@@ -616,14 +616,14 @@ func (suite *DbTestSuite) TestSaveValidatorsVotingPowers() {
 
 func (suite *DbTestSuite) TestSaveValidatorStatus() {
 	validator1 := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 	validator2 := suite.getValidator(
-		"cosmosvalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6utx5xa8y",
-		"cosmosvaloper1000ya26q2cmh399q4c5aaacd9lmmdqp90kw2jn",
-		"cosmosvalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msrr63nk",
+		"realiovalcons1qq92t2l4jz5pt67tmts8ptl4p0jhr6ut7p4cxt",
+		"realiovaloper1000ya26q2cmh399q4c5aaacd9lmmdqp9hra0nu",
+		"realiovalconspub1zcjduepqe93asg05nlnj30ej2pe3r8rkeryyuflhtfw3clqjphxn4j3u27msyxely4",
 	)
 
 	// Save the data
@@ -718,9 +718,9 @@ func (suite *DbTestSuite) TestSaveValidatorStatus() {
 func (suite *DbTestSuite) TestSaveDoubleVoteEvidence() {
 	// Insert the validator
 	validator := suite.getValidator(
-		"cosmosvalcons1qqqqrezrl53hujmpdch6d805ac75n220ku09rl",
-		"cosmosvaloper1rcp29q3hpd246n6qak7jluqep4v006cdsc2kkl",
-		"cosmosvalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dypskehfk8",
+		"realiovalcons1qqqqrezrl53hujmpdch6d805ac75n220wfuqzs",
+		"realiovaloper1rcp29q3hpd246n6qak7jluqep4v006cdgdenhs",
+		"realiovalconspub1zcjduepq7mft6gfls57a0a42d7uhx656cckhfvtrlmw744jv4q0mvlv0dyps3u58py",
 	)
 	var evidences []types.DoubleSignEvidence
 	// Insert data

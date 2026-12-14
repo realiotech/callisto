@@ -10,10 +10,10 @@ import (
 
 func (suite *DbTestSuite) TestBigDipperDb_SaveFeeGrantAllowance() {
 	allowance := &feegranttypes.BasicAllowance{SpendLimit: nil, Expiration: nil}
-	granter, err := sdk.AccAddressFromBech32("cosmos1ltzt0z992ke6qgmtjxtygwzn36km4cy6cqdknt")
+	granter, err := sdk.AccAddressFromBech32("realio1ltzt0z992ke6qgmtjxtygwzn36km4cy634fu03")
 	suite.Require().NoError(err)
 
-	grantee, err := sdk.AccAddressFromBech32("cosmos1re6zjpyczs0w7flrl6uacl0r4teqtyg62crjsn")
+	grantee, err := sdk.AccAddressFromBech32("realio1re6zjpyczs0w7flrl6uacl0r4teqtyg6rd8cvf")
 	suite.Require().NoError(err)
 
 	feeGrant, err := feegranttypes.NewGrant(granter, grantee, allowance)
@@ -40,10 +40,10 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveFeeGrantAllowance() {
 
 func (suite *DbTestSuite) TestBigDipperDb_RemoveFeeGrantAllowance() {
 	allowance := &feegranttypes.BasicAllowance{SpendLimit: nil, Expiration: nil}
-	granter, err := sdk.AccAddressFromBech32("cosmos1ltzt0z992ke6qgmtjxtygwzn36km4cy6cqdknt")
+	granter, err := sdk.AccAddressFromBech32("realio1ltzt0z992ke6qgmtjxtygwzn36km4cy634fu03")
 	suite.Require().NoError(err)
 
-	grantee, err := sdk.AccAddressFromBech32("cosmos1re6zjpyczs0w7flrl6uacl0r4teqtyg62crjsn")
+	grantee, err := sdk.AccAddressFromBech32("realio1re6zjpyczs0w7flrl6uacl0r4teqtyg6rd8cvf")
 	suite.Require().NoError(err)
 
 	feeGrant, err := feegranttypes.NewGrant(granter, grantee, allowance)
@@ -54,8 +54,8 @@ func (suite *DbTestSuite) TestBigDipperDb_RemoveFeeGrantAllowance() {
 
 	// Delete the data
 	err = suite.database.DeleteFeeGrantAllowance(types.NewGrantRemoval(
-		"cosmos1re6zjpyczs0w7flrl6uacl0r4teqtyg62crjsn",
-		"cosmos1ltzt0z992ke6qgmtjxtygwzn36km4cy6cqdknt",
+		"realio1re6zjpyczs0w7flrl6uacl0r4teqtyg6rd8cvf",
+		"realio1ltzt0z992ke6qgmtjxtygwzn36km4cy634fu03",
 		122222,
 	))
 	suite.Require().NoError(err)
