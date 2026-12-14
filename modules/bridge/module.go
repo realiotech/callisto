@@ -9,10 +9,10 @@ import (
 )
 
 var (
-	_ modules.Module                     = &Module{}
-	_ modules.BlockModule                = &Module{}
-	_ modules.MessageModule              = &Module{}
-	_ modules.AuthzMessageModule         = &Module{}
+	_ modules.Module             = &Module{}
+	_ modules.BlockModule        = &Module{}
+	_ modules.MessageModule      = &Module{}
+	_ modules.AuthzMessageModule = &Module{}
 )
 
 // Module represents the x/staking module

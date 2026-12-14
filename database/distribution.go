@@ -162,4 +162,3 @@ func (db *Db) GetRewardEarnedByDelegator(delegatorAddress string) (*types.Reward
 
 	return &reward, nil
 }
-

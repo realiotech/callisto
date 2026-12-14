@@ -3,8 +3,8 @@ package evm
 import (
 	"fmt"
 
-	"github.com/rs/zerolog/log"
 	juno "github.com/forbole/juno/v6/types"
+	"github.com/rs/zerolog/log"
 
 	"github.com/forbole/callisto/v4/utils"
 
@@ -14,7 +14,7 @@ import (
 )
 
 var msgFilter = map[string]bool{
-	"/os.evm.v1.MsgEthereumTx":  true,
+	"/os.evm.v1.MsgEthereumTx":        true,
 	"/cosmos.evm.vm.v1.MsgEthereumTx": true,
 }
 
