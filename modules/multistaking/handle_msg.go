@@ -93,7 +93,8 @@ func (m *Module) HandleMsg(_ int, msg juno.Message, tx *juno.Transaction) error 
 		// For evm tx, handle by event
 		events := tx.Events
 		var delegator abci.EventAttribute
-		EventLoop:for _, event := range events {
+	EventLoop:
+		for _, event := range events {
 			switch event.Type {
 			// Use for Redelegate case, it missing delegator address
 			// So we get it from withdraw_rewards event
@@ -125,7 +126,7 @@ func (m *Module) HandleMsg(_ int, msg juno.Message, tx *juno.Transaction) error 
 			case stakingtypes.EventTypeCancelUnbondingDelegation:
 				valAddr, _ := juno.FindAttributeByKey(event, stakingtypes.AttributeKeyValidator)
 				delAddr, _ := juno.FindAttributeByKey(event, stakingtypes.AttributeKeyDelegator)
-				
+
 				m.CompleteUnbonding(int64(tx.Height), delAddr.Value, valAddr.Value)
 				// break loop to avoid duplicate events
 				break EventLoop

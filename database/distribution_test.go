@@ -105,27 +105,17 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveRewardEarned() {
 	err = suite.database.SaveRewardEarned(reward2)
 	suite.Require().NoError(err)
 
-	reward3 := types.NewRewardEarned("cosmos1address1", sdk.NewCoin("stake", math.NewInt(500)), 10)
-	err = suite.database.SaveRewardEarned(reward3)
-	suite.Require().NoError(err)
-
 	// Verify the data
 	var rows []dbtypes.RewardEarnedRow
-	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned ORDER BY delegator_address, denom`)
+	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned ORDER BY delegator_address`)
 	suite.Require().NoError(err)
-	suite.Require().Len(rows, 3, "reward_earned table should contain three rows")
+	suite.Require().Len(rows, 2, "reward_earned table should contain one row per delegator")
 
-	// Check first row
-	expected1 := dbtypes.NewRewardEarnedRow("cosmos1address1", "stake", "500", 10)
+	expected1 := dbtypes.NewRewardEarnedRow("cosmos1address1", "uatom", "1000", 10)
 	suite.Require().True(expected1.Equals(rows[0]))
 
-	// Check second row
-	expected2 := dbtypes.NewRewardEarnedRow("cosmos1address1", "uatom", "1000", 10)
+	expected2 := dbtypes.NewRewardEarnedRow("cosmos1address2", "uatom", "2000", 10)
 	suite.Require().True(expected2.Equals(rows[1]))
-
-	// Check third row
-	expected3 := dbtypes.NewRewardEarnedRow("cosmos1address2", "uatom", "2000", 10)
-	suite.Require().True(expected3.Equals(rows[2]))
 
 	// ----------------------------------------------------------------------------------------------------------------
 
@@ -136,12 +126,24 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveRewardEarned() {
 
 	// Verify the data was updated
 	rows = []dbtypes.RewardEarnedRow{}
-	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned WHERE delegator_address = 'cosmos1address1' AND denom = 'uatom'`)
+	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned WHERE delegator_address = 'cosmos1address1'`)
 	suite.Require().NoError(err)
 	suite.Require().Len(rows, 1, "should have one updated row")
 
 	expectedUpdated := dbtypes.NewRewardEarnedRow("cosmos1address1", "uatom", "1500", 10)
 	suite.Require().True(expectedUpdated.Equals(rows[0]))
+
+	otherDenomReward := types.NewRewardEarned("cosmos1address1", sdk.NewCoin("stake", math.NewInt(500)), 10)
+	err = suite.database.SaveRewardEarned(otherDenomReward)
+	suite.Require().NoError(err)
+
+	rows = []dbtypes.RewardEarnedRow{}
+	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned WHERE delegator_address = 'cosmos1address1'`)
+	suite.Require().NoError(err)
+	suite.Require().Len(rows, 1, "should still have one row for the delegator")
+
+	expectedOtherDenom := dbtypes.NewRewardEarnedRow("cosmos1address1", "stake", "500", 10)
+	suite.Require().True(expectedOtherDenom.Equals(rows[0]))
 
 	// ----------------------------------------------------------------------------------------------------------------
 
@@ -152,13 +154,13 @@ func (suite *DbTestSuite) TestBigDipperDb_SaveRewardEarned() {
 
 	// Verify the data
 	rows = []dbtypes.RewardEarnedRow{}
-	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned ORDER BY height, delegator_address, denom`)
+	err = suite.database.Sqlx.Select(&rows, `SELECT * FROM reward_earned ORDER BY height, delegator_address`)
 	suite.Require().NoError(err)
-	suite.Require().Len(rows, 4, "reward_earned table should contain four rows")
+	suite.Require().Len(rows, 3, "reward_earned table should contain three rows")
 
 	// Check the new row
-	expected4 := dbtypes.NewRewardEarnedRow("cosmos1address3", "uatom", "3000", 20)
-	suite.Require().True(expected4.Equals(rows[3]))
+	expected3 := dbtypes.NewRewardEarnedRow("cosmos1address3", "uatom", "3000", 20)
+	suite.Require().True(expected3.Equals(rows[2]))
 }
 
 func (suite *DbTestSuite) TestBigDipperDb_GetRewardEarned() {
@@ -167,12 +169,8 @@ func (suite *DbTestSuite) TestBigDipperDb_GetRewardEarned() {
 	err := suite.database.SaveRewardEarned(reward1)
 	suite.Require().NoError(err)
 
-	reward2 := types.NewRewardEarned("cosmos1address1", sdk.NewCoin("stake", math.NewInt(500)), 10)
+	reward2 := types.NewRewardEarned("cosmos1address2", sdk.NewCoin("uatom", math.NewInt(2000)), 20)
 	err = suite.database.SaveRewardEarned(reward2)
-	suite.Require().NoError(err)
-
-	reward3 := types.NewRewardEarned("cosmos1address2", sdk.NewCoin("uatom", math.NewInt(2000)), 20)
-	err = suite.database.SaveRewardEarned(reward3)
 	suite.Require().NoError(err)
 
 	// Test GetRewardEarned - get specific reward
@@ -185,10 +183,11 @@ func (suite *DbTestSuite) TestBigDipperDb_GetRewardEarned() {
 	suite.Require().Equal(int64(10), retrievedReward.Height)
 
 	// Test GetRewardEarnedByDelegator - get reward for a delegator
-	delegatorReward, err := suite.database.GetRewardEarnedByDelegator("cosmos1address1")
+	delegatorReward, err := suite.database.GetRewardEarnedByDelegator("cosmos1address2")
 	suite.Require().NoError(err)
 	suite.Require().NotNil(delegatorReward)
-	suite.Require().Equal("cosmos1address1", delegatorReward.DelegatorAddress)
-	// Should return one of the rewards for this delegator
-	suite.Require().True(delegatorReward.Coin.Denom == "uatom" || delegatorReward.Coin.Denom == "stake")
+	suite.Require().Equal("cosmos1address2", delegatorReward.DelegatorAddress)
+	suite.Require().Equal("uatom", delegatorReward.Coin.Denom)
+	suite.Require().Equal("2000", delegatorReward.Coin.Amount.String())
+	suite.Require().Equal(int64(20), delegatorReward.Height)
 }

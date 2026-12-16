@@ -90,13 +90,13 @@ func (s Source) Params(height int64) (*govtypesv1.Params, error) {
 }
 
 // Votes implements govsource.Source
-func (s Source) Votes(height int64, proposalId uint64, pagination *query.PageRequest) (*govtypesv1.QueryVotesResponse, error) {
+func (s Source) Votes(height int64, proposalID uint64, pagination *query.PageRequest) (*govtypesv1.QueryVotesResponse, error) {
 	ctx, err := s.LoadHeight(height)
 	if err != nil {
 		return nil, fmt.Errorf("error while loading height: %s", err)
 	}
 
-	res, err := s.queryClient.Votes(sdk.WrapSDKContext(ctx), &govtypesv1.QueryVotesRequest{ProposalId: proposalId, Pagination: pagination})
+	res, err := s.queryClient.Votes(sdk.WrapSDKContext(ctx), &govtypesv1.QueryVotesRequest{ProposalId: proposalID, Pagination: pagination})
 	if err != nil {
 		return nil, err
 	}
